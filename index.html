@@ -3,345 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arax Laundry Hub | Redirecting to Facebook</title>
-
-  <!-- Meta refresh fallback (5 seconds) -->
-  <meta http-equiv="refresh" id="meta-refresh" content="5;url=https://web.facebook.com/AraxLaundryHub" />
-
-  <!-- Preconnect & Google Font: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
+  <title>AR-AX Laundry Hub</title>
   <style>
-    /* Base typography & smooth background gradient */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #f8fcff 0%, #e6f6fe 50%, #f0f9ff 100%);
-      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e8ecf4;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    /* Animated floating soap bubbles container */
-    .bubbles {
-      position: fixed;
-      inset: 0;
+    .page-wrapper {
+      position: relative;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
-      z-index: 0;
-      pointer-events: none;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #f7f4f2;
+      background-image: url("arax-hub.JPEG");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 190px 24px 100px;
+      box-shadow: 0 12px 40px rgba(24, 42, 86, 0.12);
     }
 
-    .bubble {
-      position: absolute;
-      bottom: -120px;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle at 30% 30%,
-        rgba(255, 255, 255, 0.9) 0%,
-        rgba(125, 211, 252, 0.28) 50%,
-        rgba(14, 165, 233, 0.14) 100%
-      );
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        inset 0 0 12px rgba(255, 255, 255, 0.7),
-        0 8px 20px rgba(14, 165, 233, 0.08);
-      animation: floatUp linear infinite;
+    .card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(32, 62, 138, 0.1);
     }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.9);
-        opacity: 0;
+    .tagline {
+      font-size: 0.95rem;
+      color: #364568;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .fb-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      background: #1877f2;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(24, 119, 242, 0.3);
+      transition: transform 0.15s ease, background 0.15s ease;
+      margin-bottom: 18px;
+    }
+
+    .fb-btn:hover {
+      background: #166fe5;
+      transform: translateY(-1px);
+    }
+
+    .fb-btn:active {
+      transform: scale(0.98);
+    }
+
+    .fb-icon {
+      width: 22px;
+      height: 22px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .info-section {
+      border-top: 1px solid rgba(40, 65, 128, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #2c3a57;
+    }
+
+    .address {
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .phones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .phone-link {
+      color: #234594;
+      text-decoration: none;
+      font-weight: 600;
+      background: rgba(35, 69, 148, 0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .phone-link:active {
+      background: rgba(35, 69, 148, 0.18);
+    }
+
+    @media (min-width: 520px) {
+      .page-wrapper {
+        min-height: 820px;
+        border-radius: 28px;
+        margin: 24px 0;
       }
-      12% {
-        opacity: 0.85;
-      }
-      50% {
-        transform: translateY(-55vh) translateX(18px) scale(1.02);
-      }
-      88% {
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(-120vh) translateX(-14px) scale(1.08);
-        opacity: 0;
-      }
-    }
-
-    /* Individual bubble positions, sizes, and timings */
-    .bubble:nth-child(1)  { width: 42px;  height: 42px;  left: 6%;   animation-duration: 14s; animation-delay: 0s; }
-    .bubble:nth-child(2)  { width: 22px;  height: 22px;  left: 16%;  animation-duration: 11s; animation-delay: 2s; }
-    .bubble:nth-child(3)  { width: 68px;  height: 68px;  left: 26%;  animation-duration: 19s; animation-delay: 1s; }
-    .bubble:nth-child(4)  { width: 32px;  height: 32px;  left: 40%;  animation-duration: 13s; animation-delay: 4s; }
-    .bubble:nth-child(5)  { width: 54px;  height: 54px;  left: 55%;  animation-duration: 16s; animation-delay: 0.5s; }
-    .bubble:nth-child(6)  { width: 26px;  height: 26px;  left: 68%;  animation-duration: 12s; animation-delay: 3s; }
-    .bubble:nth-child(7)  { width: 76px;  height: 76px;  left: 78%;  animation-duration: 21s; animation-delay: 1.5s; }
-    .bubble:nth-child(8)  { width: 38px;  height: 38px;  left: 88%;  animation-duration: 15s; animation-delay: 2.5s; }
-    .bubble:nth-child(9)  { width: 18px;  height: 18px;  left: 93%;  animation-duration: 10s; animation-delay: 0s; }
-    .bubble:nth-child(10) { width: 48px;  height: 48px;  left: 48%;  animation-duration: 17s; animation-delay: 6s; }
-
-    /* Gentle spin for the washing machine drum */
-    @keyframes drumSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .drum-spin {
-      transform-origin: 32px 37px;
-      animation: drumSpin 7s linear infinite;
-    }
-
-    /* Soft sparkle twinkle */
-    @keyframes twinkle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.85); }
-    }
-    .sparkle-twinkle {
-      transform-origin: center;
-      animation: twinkle 2.4s ease-in-out infinite;
-    }
-
-    /* Subtle water ripple ring behind the icon */
-    @keyframes ripplePulse {
-      0% { transform: scale(0.95); opacity: 0.6; }
-      70% { transform: scale(1.22); opacity: 0; }
-      100% { transform: scale(1.22); opacity: 0; }
-    }
-    .ripple-ring {
-      animation: ripplePulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative text-slate-900 antialiased">
+<body>
+  <main class="page-wrapper">
+    <div class="card">
+      <p class="tagline">
+        Connect with us on Facebook for updates, pricing, promos, and inquiries.
+      </p>
 
-  <!-- Animated background soap bubbles -->
-  <div class="bubbles" aria-hidden="true">
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-    <span class="bubble"></span>
-  </div>
-
-  <!-- Main Centered Redirect Card -->
-  <main class="relative z-10 w-full max-w-md bg-white/92 backdrop-blur-md rounded-3xl shadow-[0_20px_50px_rgba(12,74,110,0.10)] border border-sky-100 p-7 sm:p-9 text-center">
-
-    <!-- Brand Icon with Water Ripple Effect -->
-    <div class="relative mx-auto mb-6 w-24 h-24 flex items-center justify-center">
-      <span class="ripple-ring absolute inset-0 rounded-full border-2 border-sky-300/70" aria-hidden="true"></span>
-      <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-50 via-cyan-50 to-sky-100 border border-sky-200/80 shadow-inner flex items-center justify-center">
-        <!-- Custom Washing Machine & Sparkle SVG -->
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-12 h-12" role="img" aria-label="Arax Laundry Hub icon">
-          <!-- Machine body -->
-          <rect x="12" y="10" width="40" height="46" rx="8" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.5" />
-          <!-- Top control panel -->
-          <line x1="12" y1="21" x2="52" y2="21" stroke="#0c4a6e" stroke-width="2.2" />
-          <circle cx="20" cy="15.5" r="2" fill="#0ea5e9" />
-          <circle cx="27" cy="15.5" r="2" fill="#38bdf8" />
-          <rect x="37" y="13.8" width="9" height="3.4" rx="1.7" fill="#bae6fd" stroke="#0c4a6e" stroke-width="1.2" />
-          <!-- Drum outer ring -->
-          <circle cx="32" cy="37" r="12" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="2.5" />
-          <!-- Animated inner water/swirl -->
-          <g class="drum-spin">
-            <path d="M23.5 37a8.5 8.5 0 0 1 17 0c-2.5 2-5.5 2-8.5 0s-6-2-8.5 0z" fill="#0ea5e9" opacity="0.85" />
-            <circle cx="29" cy="33" r="1.6" fill="#ffffff" />
-            <circle cx="35.5" cy="40.5" r="1.9" fill="#bae6fd" />
-          </g>
-          <!-- Sparkle accent top-right -->
-          <path class="sparkle-twinkle" d="M51 3l1.4 3.6L56 8l-3.6 1.4L51 13l-1.4-3.6L46 8l3.6-1.4L51 3z" fill="#0ea5e9" />
+      <a
+        class="fb-btn"
+        href="https://web.facebook.com/AraxLaundryHub"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
         </svg>
+        Visit Facebook Page
+      </a>
+
+      <div class="info-section">
+        <p class="address">
+          #5 Narra St. Feria Road, Old Balara, Quezon City
+        </p>
+        <div class="phones">
+          <a class="phone-link" href="tel:09928615711">0992 861 5711</a>
+          <a class="phone-link" href="tel:09663900088">0966 390 0088</a>
+          <a class="phone-link" href="tel:09199791582">0919 979 1582</a>
+        </div>
       </div>
     </div>
-
-    <!-- Brand Badge -->
-    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200/70 text-sky-700 text-xs font-semibold tracking-wide uppercase mb-3">
-      <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-      Official Facebook Page
-    </div>
-
-    <!-- Title & Subtitle -->
-    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0c2d48] mb-2">
-      Arax Laundry Hub
-    </h1>
-    <p id="status-text" class="text-sm sm:text-base text-slate-500 leading-relaxed mb-6">
-      Redirecting you to our official Facebook page in
-      <span id="countdown-num" class="font-bold text-sky-600 tabular-nums">5</span>
-      <span id="countdown-unit">seconds</span>...
-    </p>
-
-    <!-- Countdown Progress Bar -->
-    <div class="w-full h-2.5 bg-sky-100 rounded-full overflow-hidden mb-6 shadow-inner" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5" id="progress-wrapper">
-      <div
-        id="progress-bar"
-        class="h-full bg-gradient-to-r from-sky-400 via-cyan-500 to-blue-600 rounded-full transition-all duration-100 ease-linear"
-        style="width: 100%;"
-      ></div>
-    </div>
-
-    <!-- Primary Facebook Button -->
-    <a
-      href="https://web.facebook.com/AraxLaundryHub"
-      id="fb-link-btn"
-      class="group w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#1877F2] hover:bg-[#1465d1] active:scale-[0.98] text-white font-semibold text-sm sm:text-base shadow-[0_8px_20px_rgba(24,119,242,0.32)] hover:shadow-[0_10px_24px_rgba(24,119,242,0.42)] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-200"
-    >
-      <!-- Facebook SVG Logo -->
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 fill-current shrink-0" aria-hidden="true">
-        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-      </svg>
-      <span>Visit Facebook Page Now</span>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-        <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
-      </svg>
-    </a>
-
-    <!-- Pause / Resume Redirect Control -->
-    <div class="mt-4">
-      <button
-        type="button"
-        id="toggle-btn"
-        class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-500 hover:text-sky-700 hover:bg-sky-50 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-sky-200"
-      >
-        <svg id="pause-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4" aria-hidden="true">
-          <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z" />
-        </svg>
-        <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 hidden" aria-hidden="true">
-          <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
-        </svg>
-        <span id="toggle-label">Pause auto-redirect</span>
-      </button>
-    </div>
-
-    <!-- Subtle Footer -->
-    <footer class="mt-7 pt-5 border-t border-sky-100 text-xs text-slate-400">
-      <p>Fresh &bull; Clean &bull; Care</p>
-      <p class="mt-1 break-all">
-        Destination:
-        <a href="https://web.facebook.com/AraxLaundryHub" class="text-sky-600 hover:underline font-medium">
-          web.facebook.com/AraxLaundryHub
-        </a>
-      </p>
-    </footer>
   </main>
-
-  <script>
-    (function () {
-      const TARGET_URL = "https://web.facebook.com/AraxLaundryHub";
-      const TOTAL_SECONDS = 5;
-      const TICK_MS = 50; // Smooth progress bar update interval
-
-      let remainingMs = TOTAL_SECONDS * 1000;
-      let isPaused = false;
-      let intervalId = null;
-
-      // DOM elements
-      const countdownNum = document.getElementById("countdown-num");
-      const countdownUnit = document.getElementById("countdown-unit");
-      const statusText = document.getElementById("status-text");
-      const progressBar = document.getElementById("progress-bar");
-      const progressWrapper = document.getElementById("progress-wrapper");
-      const toggleBtn = document.getElementById("toggle-btn");
-      const toggleLabel = document.getElementById("toggle-label");
-      const pauseIcon = document.getElementById("pause-icon");
-      const playIcon = document.getElementById("play-icon");
-      const metaRefresh = document.getElementById("meta-refresh");
-
-      function updateUI() {
-        const secondsLeft = Math.max(0, Math.ceil(remainingMs / 1000));
-        const percent = Math.max(0, (remainingMs / (TOTAL_SECONDS * 1000)) * 100);
-
-        countdownNum.textContent = secondsLeft;
-        countdownUnit.textContent = secondsLeft === 1 ? "second" : "seconds";
-        progressBar.style.width = percent + "%";
-        progressWrapper.setAttribute("aria-valuenow", secondsLeft);
-      }
-
-      function performRedirect() {
-        clearInterval(intervalId);
-        statusText.textContent = "Opening Arax Laundry Hub on Facebook...";
-        progressBar.style.width = "0%";
-        try {
-          window.location.replace(TARGET_URL);
-        } catch (err) {
-          window.location.href = TARGET_URL;
-        }
-      }
-
-      function startTimer() {
-        clearInterval(intervalId);
-        intervalId = setInterval(function () {
-          if (isPaused) return;
-
-          remainingMs -= TICK_MS;
-          if (remainingMs <= 0) {
-            remainingMs = 0;
-            updateUI();
-            performRedirect();
-          } else {
-            updateUI();
-          }
-        }, TICK_MS);
-      }
-
-      // Pause / Resume button handler
-      toggleBtn.addEventListener("click", function () {
-        isPaused = !isPaused;
-
-        if (isPaused) {
-          // Remove meta refresh tag so the browser won't redirect while paused
-          if (metaRefresh && metaRefresh.parentNode) {
-            metaRefresh.parentNode.removeChild(metaRefresh);
-          }
-          toggleLabel.textContent = "Resume auto-redirect";
-          pauseIcon.classList.add("hidden");
-          playIcon.classList.remove("hidden");
-          statusText.innerHTML =
-            'Auto-redirect paused. Click below whenever you\'re ready.';
-        } else {
-          toggleLabel.textContent = "Pause auto-redirect";
-          pauseIcon.classList.remove("hidden");
-          playIcon.classList.add("hidden");
-          statusText.innerHTML =
-            'Redirecting you to our official Facebook page in <span id="countdown-num" class="font-bold text-sky-600 tabular-nums"></span> <span id="countdown-unit"></span>...';
-          // Re-bind updated span references
-          const newNum = document.getElementById("countdown-num");
-          const newUnit = document.getElementById("countdown-unit");
-          const secondsLeft = Math.max(1, Math.ceil(remainingMs / 1000));
-          newNum.textContent = secondsLeft;
-          newUnit.textContent = secondsLeft === 1 ? "second" : "seconds";
-          // Keep live updates synced
-          clearInterval(intervalId);
-          intervalId = setInterval(function () {
-            if (isPaused) return;
-            remainingMs -= TICK_MS;
-            if (remainingMs <= 0) {
-              remainingMs = 0;
-              progressBar.style.width = "0%";
-              performRedirect();
-            } else {
-              const s = Math.max(0, Math.ceil(remainingMs / 1000));
-              const n = document.getElementById("countdown-num");
-              const u = document.getElementById("countdown-unit");
-              if (n) n.textContent = s;
-              if (u) u.textContent = s === 1 ? "second" : "seconds";
-              progressBar.style.width = Math.max(0, (remainingMs / (TOTAL_SECONDS * 1000)) * 100) + "%";
-              progressWrapper.setAttribute("aria-valuenow", s);
-            }
-          }, TICK_MS);
-        }
-      });
-
-      // Initialize countdown
-      updateUI();
-      startTimer();
-    })();
-  </script>
 </body>
 </html>
