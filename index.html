@@ -26,8 +26,8 @@
       max-width: 480px;
       min-height: 100vh;
       min-height: 100dvh;
-      background-color: #ffffff;
-      background-image: url("arax-hub.jpeg");
+      background-color: #f7f4f2;
+      background-image: url("arax-hub_2.JPEG");
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
@@ -41,10 +41,10 @@
 
     .card {
       width: 100%;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(35, 69, 148, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 22px;
       padding: 28px 20px;
       text-align: center;
@@ -73,7 +73,6 @@
       border-radius: 14px;
       box-shadow: 0 6px 18px rgba(24, 119, 242, 0.3);
       transition: transform 0.15s ease, background 0.15s ease;
-      margin-bottom: 18px;
     }
 
     .fb-btn:hover {
@@ -92,24 +91,34 @@
       flex-shrink: 0;
     }
 
-    .info-section {
-      border-top: 1px solid rgba(40, 65, 128, 0.12);
-      padding-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: #2c3a57;
+    @media (min-width: 520px) {
+      .page-wrapper {
+        min-height: 820px;
+        border-radius: 28px;
+        margin: 24px 0;
+      }
     }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <div class="card">
+      <p class="tagline">
+        Connect with us on Facebook for updates, pricing, promos, and inquiries.
+      </p>
 
-    .address {
-      line-height: 1.4;
-      font-weight: 500;
-    }
-
-    .phones {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 4px
+      <a
+        class="fb-btn"
+        href="https://web.facebook.com/AraxLaundryHub"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+        </svg>
+        Visit Facebook Page
+      </a>
+    </div>
+  </main>
+</body>
+</html>
